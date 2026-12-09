@@ -1,0 +1,20 @@
+
+# ============================================================
+# Secure Object Storage Lab
+# Persistent firewall configuration
+# Author: Erick Conesa Pérez
+# ============================================================
+
+[Unit]
+Description=Secure Object Storage - MinIO Network Hardening
+After=local-fs.target
+Before=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/nft -f /etc/secure-storage/minio.nft
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+RequiredBy=docker.service
