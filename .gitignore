@@ -1,0 +1,72 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Credentials and secrets
+secrets/
+**/secrets/
+credentials/
+**/credentials/
+*.secret
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+*.token
+*password*
+*secret_key*
+
+# MinIO data and configuration
+.minio/
+.minio.sys/
+minio-data/
+mc-config/
+bin/
+
+# Third-party source repositories
+minio-src/
+mc-src/
+
+# Node.js and Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.bak
+*.pre-fix
+backups/
+tmp/
+temp/
+
+# Private documents and internal reports
+*.pdf
+*.docx
+private-documents/
+tests/transfer/fixture/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
