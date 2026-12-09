@@ -1,0 +1,47 @@
+
+# Version control
+.git
+.gitignore
+
+# Dependencies and build artifacts
+node_modules
+.next
+out
+dist
+coverage
+
+# Environment variables
+.env
+.env.*
+
+# Secrets and credentials
+secrets
+**/secrets
+credentials
+**/credentials
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+*.token
+*.secret
+*password*
+
+# Logs and temporary files
+logs
+*.log
+*.tmp
+*.bak
+*.pre-fix
+backups
+
+# Internal documentation
+*.pdf
+*.docx
+
+# IDE and operating system files
+.vscode
+.idea
+.DS_Store
+Thumbs.db
