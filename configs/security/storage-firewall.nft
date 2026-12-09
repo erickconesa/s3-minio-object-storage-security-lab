@@ -1,0 +1,23 @@
+
+# ============================================================
+# Secure Object Storage Lab
+# MinIO network isolation using nftables
+# Author: Erick Conesa Pérez
+# ============================================================
+
+# Remove the previous dedicated table if present
+destroy table inet secure_storage
+
+table inet secure_storage {
+
+    chain output_minio {
+
+        type filter hook output priority -10;
+
+        policy accept;
+
+        # Block direct host access to MinIO API and console
+        # Example subnet: replace with the actual lab subnet
+        ip daddr 172.30.80.0/24 tcp dport { 9000, 9001 } counter drop
+    }
+}
