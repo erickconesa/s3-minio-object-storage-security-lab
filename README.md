@@ -137,6 +137,16 @@ Infrastructure identifiers, credentials, private configuration values and confid
 All validation activities were performed using synthetic test data.
 
 
+## Technical Documentation
+
+| Document | Description |
+|---|---|
+| [Infrastructure Architecture](docs/architecture.md) | Network topology and component architecture |
+| [Security Architecture](docs/security.md) | IAM, container hardening and security controls |
+| [Deployment Guide](docs/deployment.md) | Laboratory deployment and validation procedures |
+
+The original laboratory successfully completed 93 selected technical checks. The public repository contains sanitized configurations and adapted source code that require independent validation.
+
 
 ## Technical Evidence
 
