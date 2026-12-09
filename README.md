@@ -137,15 +137,19 @@ Infrastructure identifiers, credentials, private configuration values and confid
 All validation activities were performed using synthetic test data.
 
 
-## Technical Documentation
 
-| Document | Description |
-|---|---|
-| [Infrastructure Architecture](docs/architecture.md) | Network topology, storage segmentation and component architecture |
-| [Security Architecture](docs/security.md) | IAM, container hardening, CORS and cryptographic authorization |
-| [Deployment Guide](docs/deployment.md) | Reference laboratory provisioning and validation procedures |
+## Technical Evidence
 
-The original laboratory was successfully validated through 93 selected technical checks. The public repository contains sanitized configurations and adapted examples that require independent validation before deployment.
+Selected screenshots from the original laboratory demonstrate infrastructure isolation, IAM enforcement, CORS validation, presigned URL generation and secure file transfers.
+
+[View Technical Validation Evidence](evidence/README.md)
+
+### Secure File Transfer Demonstration
+
+![Direct S3 PUT and GET Validation](evidence/ct06-secure-file-transfer.png)
+
+The original laboratory successfully completed a direct 1 MiB upload and download with SHA-256 integrity verification and no S3 credentials exposed to the transfer client.
+
 
 
 ## Author
