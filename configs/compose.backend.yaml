@@ -1,0 +1,90 @@
+
+# ============================================================
+# Secure S3-Compatible Object Storage Lab
+# Next.js backend deployment
+# Author: Erick Conesa Pérez
+# ============================================================
+
+name: secure-storage-backend
+
+services:
+  nextjs:
+    image: secure-nextjs:s08-v1
+    container_name: secure-nextjs
+    pull_policy: never
+    restart: unless-stopped
+
+    # Non-root execution
+    user: "1001:1001"
+
+    # Resource management
+    cpus: 1.0
+    mem_limit: 256m
+
+    # Container hardening
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    read_only: true
+
+    # Temporary writable filesystem
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+      HOSTNAME: "0.0.0.0"
+      PORT: "3000"
+
+    # Restricted service account credentials
+    # Root credentials must never be mounted here
+    volumes:
+      - ../secrets/backend/s3_access:/run/secrets/s3_access:ro
+      - ../secrets/backend/s3_secret:/run/secrets/s3_secret:ro
+      - ../secrets/backend/presign_token:/run/secrets/presign_token:ro
+
+    # Private storage network
+    networks:
+      - storage
+
+    # Backend and object storage health monitoring
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - |
+          Promise.all([
+            fetch(
+              'http://127.0.0.1:3000/nextjs/api/storage/presign',
+              { signal: AbortSignal.timeout(3000) }
+            ),
+            fetch(
+              'http://secure-minio:9000/minio/health/live',
+              { signal: AbortSignal.timeout(3000) }
+            )
+          ])
+          .then(([app, storage]) =>
+            process.exit(
+              app.status === 405 && storage.status === 200
+                ? 0
+                : 1
+            )
+          )
+          .catch(() => process.exit(1));
+
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+    # No host ports are published.
+
+networks:
+  storage:
+    external: true
+    name: secure_storage_network
