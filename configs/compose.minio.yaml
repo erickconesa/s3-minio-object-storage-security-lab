@@ -1,0 +1,102 @@
+
+# ============================================================
+# Secure S3-Compatible Object Storage Lab
+# MinIO infrastructure deployment
+# Author: Erick Conesa Pérez
+# ============================================================
+
+name: secure-object-storage
+
+services:
+  minio:
+    image: secure-minio:s08-v1
+    container_name: secure-minio
+    restart: unless-stopped
+
+    # Non-root execution
+    user: "1000:1000"
+
+    command:
+      - server
+      - /data
+      - --console-address
+      - ":9001"
+
+    environment:
+      MINIO_ROOT_USER_FILE: /run/secrets/minio_root_user
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/minio_root_password
+      MINIO_BROWSER: "off"
+
+      # Replace with the verified frontend origin
+      MINIO_API_CORS_ALLOW_ORIGIN: "https://frontend.example.com"
+
+      # Runtime resource optimization
+      GOMEMLIMIT: 384MiB
+      GOMAXPROCS: "1"
+
+    # Credentials supplied at runtime
+    secrets:
+      - minio_root_user
+      - minio_root_password
+
+    # Persistent object storage
+    volumes:
+      - minio_data:/data
+
+    # Private network only
+    networks:
+      - storage
+
+    # Container hardening
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    # Resource management
+    mem_limit: 512m
+    memswap_limit: 768m
+    cpus: 1.0
+    pids_limit: 128
+
+    # Service availability monitoring
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1:9000/minio/health/live
+
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+    # Log rotation
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # No host ports are published.
+
+secrets:
+  minio_root_user:
+    file: ../secrets/minio_root_user
+
+  minio_root_password:
+    file: ../secrets/minio_root_password
+
+volumes:
+  minio_data:
+    external: true
+    name: secure_minio_data
+
+networks:
+  storage:
+    external: true
+    name: secure_storage_network
